@@ -6,15 +6,35 @@ import { useTheme } from "next-themes"
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
+  const [mounted, setMounted] = React.useState(false)
+
+  // Avoid hydration mismatch
+  React.useEffect(() => setMounted(true), [])
+
+  if (!mounted) {
+    return (
+      <div className="w-9 h-9 rounded-full" />
+    )
+  }
+
+  const isDark = theme === "dark"
 
   return (
     <button
-      onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-      className="p-2 rounded-full hover:bg-gold-50/10 transition-colors"
-      aria-label="Toggle theme"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      className="relative w-9 h-9 flex items-center justify-center rounded-full hover:bg-gold-500/10 dark:hover:bg-gold-500/10 transition-colors"
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0 text-gold-500" />
-      <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100 text-gold-500" />
+      <Sun
+        className={`h-5 w-5 text-gold-600 transition-all duration-300 ${
+          isDark ? "opacity-0 rotate-90 scale-50 absolute" : "opacity-100 rotate-0 scale-100"
+        }`}
+      />
+      <Moon
+        className={`h-5 w-5 text-gold-400 transition-all duration-300 ${
+          isDark ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-50 absolute"
+        }`}
+      />
     </button>
   )
 }

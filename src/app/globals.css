@@ -1,50 +1,120 @@
 @import "tailwindcss";
 
-/* ✅ Proper Tailwind theme tokens (HSL format REQUIRED) */
+/* ═══════════════════════════════════════════════════════════════
+   CLASS-BASED DARK MODE  (works with next-themes "class" strategy)
+   ═══════════════════════════════════════════════════════════════ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ═══════════════════════════════════════════════════════════════
+   DESIGN TOKEN PALETTE
+   ─── Warm earthy palette inspired by heritage hospitality ─────
+   Primary  : #A98B76  (warm mocha-taupe)
+   Secondary: #BFA28C  (sand-beige)
+   Light bg : #F3E4C9  (antique cream)
+   Accent   : #BABF94  (sage)
+   ═══════════════════════════════════════════════════════════════ */
 @theme {
-  --color-background: 48 100% 98%;
-  /* cream */
-  --color-foreground: 0 0% 7%;
-  /* coal */
+  /* ─── Cream / Warm Paper ─────────────────────────── */
+  --color-cream-50: #FDFAF6;
+  --color-cream-100: #F3E4C9;
+  --color-cream-200: #E8D0A9;
 
-  --color-gold-400: 43 73% 55%;
-  --color-gold-500: 45 64% 53%;
-  --color-gold-600: 40 63% 44%;
-  --color-gold-700: 35 59% 36%;
+  /* ─── Coal / Deep Warm Brown ─────────────────────── */
+  --color-coal-200: #C4B5A8;
+  --color-coal-300: #A8958A;
+  --color-coal-400: #8C7A6E;
+  --color-coal-500: #6E5D52;
+  --color-coal-600: #55453B;
+  --color-coal-700: #3D2E25;
+  --color-coal-800: #2A1F18;
+  --color-coal-900: #1C1410;
 
-  --color-border: 45 64% 53% / 0.2;
+  /* ─── Gold (repointed to warm mocha palette) ─────── */
+  --color-gold-200: #E4D0BF;
+  --color-gold-300: #D4BAA4;
+  --color-gold-400: #BFA28C;
+  --color-gold-500: #A98B76;
+  --color-gold-600: #8A7062;
+  --color-gold-700: #6B5548;
+  --color-gold-800: #4F3E35;
 
+  /* ─── Sage / Secondary Accent ─────────────────────── */
+  --color-sage-300: #D4D9B8;
+  --color-sage-400: #BABF94;
+  --color-sage-500: #9EA578;
+  --color-sage-600: #7E8560;
+
+  /* ─── Radius ─────────────────────────────────────── */
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
 }
 
-/* ✅ Root variables (optional but good) */
-:root {
-  --background: 48 100% 98%;
-  --foreground: 0 0% 7%;
-}
-
-/* ✅ Dark mode */
-.dark {
-  --color-background: 0 0% 7%;
-  --color-foreground: 48 100% 98%;
-}
-
-/* ✅ Base styles */
+/* ═══════════════════════════════════════════════════════════════
+   BASE LAYER
+   ═══════════════════════════════════════════════════════════════ */
 @layer base {
 
-  * {
-    border-color: hsl(var(--color-border));
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: hsl(var(--color-background));
-    color: hsl(var(--color-foreground));
-    font-family: "Inter", sans-serif;
+    background-color: #FDFAF6;
+    color: #1C1410;
+    font-family: var(--font-sans, "Inter"), sans-serif;
+  }
+
+  .dark body {
+    background-color: #1C1410;
+    color: #F3E4C9;
+  }
+
+  /* ── Inputs / Selects / Textareas — light mode ── */
+  input,
+  textarea,
+  select {
+    background-color: #FDFAF6;
+    color: #1C1410;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #8C7A6E;
+    opacity: 1;
+  }
+
+  /* ── Inputs / Selects / Textareas — dark mode ── */
+  .dark input,
+  .dark textarea,
+  .dark select {
+    background-color: #2A1F18;
+    color: #F3E4C9;
+    color-scheme: dark;
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: #6E5D52;
+    opacity: 1;
+  }
+
+  /* Date picker icons inherit color in dark mode */
+  .dark input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8) sepia(0.3);
   }
 }
 
-/* ✅ Utilities */
+/* ═══════════════════════════════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════════════════════════════ */
 @layer utilities {
   .glass {
     @apply bg-white/10 backdrop-blur-md border border-white/20;
@@ -55,11 +125,51 @@
   }
 
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-br from-yellow-400 via-yellow-500 to-yellow-700;
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-gold-400 via-gold-500 to-gold-700;
+  }
+
+  /* Subtle warm paper texture overlay */
+  .paper-texture {
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(169, 139, 118, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(186, 191, 148, 0.04) 0%, transparent 50%);
+  }
+
+  /* Focus ring using brand color */
+  .focus-brand:focus {
+    outline: 2px solid #A98B76;
+    outline-offset: 2px;
   }
 }
 
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
+/* ═══════════════════════════════════════════════════════════════
+   KEYFRAMES & ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes ping {
+
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-ping {
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
 }

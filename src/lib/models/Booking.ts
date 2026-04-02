@@ -1,7 +1,7 @@
 import { Schema, model, models } from "mongoose";
 
 const bookingSchema = new Schema({
-  roomId: { type: Schema.Types.ObjectId, ref: "Room", required: true },
+  roomId: { type: Schema.Types.ObjectId, ref: "Room", required: false },
   userName: { type: String, required: true },
   userEmail: { type: String, required: true },
   userPhone: { type: String, required: true },

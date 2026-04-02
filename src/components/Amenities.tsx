@@ -5,15 +5,15 @@ import { motion } from "framer-motion"
 import { Wifi, Wind, ShoppingBag, Car, LucideWaves, Coffee, PhoneCall, ShieldCheck, Clock } from "lucide-react"
 
 const amenities = [
-  { icon: <Wifi />, name: "High-Speed WiFi", description: "Complimentary access throughout the hotel." },
-  { icon: <Wind />, name: "Air Conditioning", description: "Climate-controlled rooms for your comfort." },
-  { icon: <Car />, name: "Free Parking", description: "Secure on-site parking for all our guests." },
-  { icon: <ShoppingBag />, name: "Laundry Service", description: "Professional same-day laundry facilities." },
-  { icon: <LucideWaves />, name: "Swimming Pool", description: "Relax and rejuvenate in our clean pool area." },
-  { icon: <Coffee />, name: "Morning Tea/Coffee", description: "Fresh beverages delivered right to your room." },
-  { icon: <PhoneCall />, name: "24/7 Room Service", description: "Always here to cater to your every need." },
-  { icon: <ShieldCheck />, name: "Secure Stay", description: "Round-the-clock CCTV and staff security." },
-  { icon: <Clock />, name: "7 Min. from Station", description: "Strategically located for convenient transit." },
+  { icon: Wifi, name: "High-Speed WiFi", description: "Complimentary access throughout the hotel." },
+  { icon: Wind, name: "Air Conditioning", description: "Climate-controlled rooms for your comfort." },
+  { icon: Car, name: "Free Parking", description: "Secure on-site parking for all our guests." },
+  { icon: ShoppingBag, name: "Laundry Service", description: "Professional same-day laundry facilities." },
+  { icon: LucideWaves, name: "Swimming Pool", description: "Relax and rejuvenate in our clean pool area." },
+  { icon: Coffee, name: "Morning Tea/Coffee", description: "Fresh beverages delivered right to your room." },
+  { icon: PhoneCall, name: "24/7 Room Service", description: "Always here to cater to your every need." },
+  { icon: ShieldCheck, name: "Secure Stay", description: "Round-the-clock CCTV and staff security." },
+  { icon: Clock, name: "7 Min. from Station", description: "Strategically located for convenient transit." },
 ]
 
 export function Amenities() {
@@ -62,7 +62,7 @@ export function Amenities() {
               className="p-8 bg-white dark:bg-coal-800 rounded-3xl border border-gold-500/5 group transition-all duration-300"
             >
               <div className="w-14 h-14 rounded-2xl bg-gold-500/10 flex items-center justify-center text-gold-600 group-hover:bg-gold-500 group-hover:text-white transition-all duration-500 mb-6">
-                {React.cloneElement(item.icon as React.ReactElement, { className: "h-7 w-7" })}
+                <item.icon className="h-7 w-7" />
               </div>
               <h4 className="text-xl font-bold text-coal-900 dark:text-cream-50 mb-3 group-hover:text-gold-600 transition-colors">{item.name}</h4>
               <p className="text-coal-600 dark:text-cream-100/50 leading-relaxed">{item.description}</p>
